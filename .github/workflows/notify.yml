@@ -1,0 +1,22 @@
+name: Notify Almosa hub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.md"
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger hub rebuild
+        env:
+          PAT: ${{ secrets.HUB_DISPATCH_TOKEN }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer $PAT" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/AlmosaComo/AlmosaComo.github.io/dispatches \
+            -d '{"event_type":"almosa-update"}'
+          echo "dispatched"
